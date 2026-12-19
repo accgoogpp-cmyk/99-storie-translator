@@ -44,6 +44,22 @@
         <button id="apply" class="primary" disabled>Applica a tutte le slide</button>
         <button id="download" class="secondary" disabled>Scarica ZIP</button>
       </div>
+      <div style="margin:20px 0">
+  <button id="readText" class="secondary" disabled>
+    🔍 Leggi il testo delle immagini
+  </button>
+
+  <label class="field-label" for="extractedText">
+    Testo riconosciuto
+  </label>
+
+  <textarea
+    id="extractedText"
+    rows="10"
+    placeholder="Qui apparirà il testo delle immagini..."
+    style="width:100%;box-sizing:border-box;padding:12px;border-radius:10px">
+  </textarea>
+      </div>
       <p id="status" class="status" aria-live="polite">Carica le slide e la mascotte per iniziare.</p>
     </section>
 
