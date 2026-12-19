@@ -66,3 +66,39 @@ downloadBtn.addEventListener('click',async()=>{
 });
 scaleInput.addEventListener('input',()=>{if(rendered.length)statusEl.textContent='Hai cambiato la dimensione: premi “Applica a tutte le slide” per aggiornare l’anteprima.';});
 positionInput.addEventListener('change',()=>{if(rendered.length)statusEl.textContent='Hai cambiato la posizione: premi “Applica a tutte le slide” per aggiornare l’anteprima.';});
+const readTextBtn = document.getElementById('readText');
+const extractedText = document.getElementById('extractedText');
+
+slidesInput.addEventListener('change', () => {
+  readTextBtn.disabled = slides.length === 0;
+});
+
+readTextBtn.addEventListener('click', async () => {
+  if (!window.Tesseract || !slides.length) {
+    statusEl.textContent = 'Motore OCR non disponibile. Controlla la connessione.';
+    return;
+  }
+
+  readTextBtn.disabled = true;
+  extractedText.value = '';
+
+  try {
+    for (let i = 0; i < slides.length; i++) {
+      statusEl.textContent = `Lettura slide ${i + 1} di ${slides.length}...`;
+
+      const result = await Tesseract.recognize(
+        slides[i].file,
+        'ita+eng'
+      );
+
+      extractedText.value +=
+        `SLIDE ${i + 1}\n${result.data.text}\n\n`;
+    }
+
+    statusEl.textContent = 'Lettura completata!';
+  } catch (error) {
+    statusEl.textContent = 'Errore durante la lettura delle immagini.';
+  } finally {
+    readTextBtn.disabled = false;
+  }
+});
