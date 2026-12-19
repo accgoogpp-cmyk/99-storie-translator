@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07130f">
+  <title>99 Storie Translator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <div class="brand"><span class="mark">99</span><div><h1>99 Storie Translator</h1><p>Il laboratorio dei tuoi caroselli</p></div></div>
+      <span class="tag">BETA · LOCALE</span>
+    </header>
+
+    <section class="intro">
+      <p class="eyebrow">CREA · PERSONALIZZA · ESPORTA</p>
+      <h2>Prepara le tue slide<br><em>in stile 99 Storie.</em></h2>
+      <p class="muted">Carica le immagini del carosello e la mascotte. Puoi regolare la mascotte su ogni slide e scaricare il risultato.</p>
+    </section>
+
+    <section class="panel">
+      <label class="field-label" for="slides">1. Carica le immagini del carosello</label>
+      <input id="slides" type="file" accept="image/*" multiple>
+      <p class="hint">Seleziona le slide nell'ordine corretto. Sono supportati JPG, PNG e WEBP.</p>
+
+      <label class="field-label" for="mascot">2. Carica la mascotte ufficiale</label>
+      <input id="mascot" type="file" accept="image/*">
+      <p class="hint">Usa l'immagine originale della mascotte. Il file resta sul tuo dispositivo.</p>
+
+      <div class="controls">
+        <div><label for="scale">Dimensione mascotte</label><input id="scale" type="range" min="8" max="45" value="22"></div>
+        <div><label for="position">Posizione</label>
+          <select id="position">
+            <option value="br">In basso a destra</option>
+            <option value="bl">In basso a sinistra</option>
+            <option value="tr">In alto a destra</option>
+            <option value="tl">In alto a sinistra</option>
+          </select>
+        </div>
+      </div>
+      <div class="actions">
+        <button id="apply" class="primary" disabled>Applica a tutte le slide</button>
+        <button id="download" class="secondary" disabled>Scarica ZIP</button>
+      </div>
+      <p id="status" class="status" aria-live="polite">Carica le slide e la mascotte per iniziare.</p>
+    </section>
+
+    <section class="preview-section">
+      <div class="section-head"><h3>Anteprima delle slide</h3><span id="count">0 immagini</span></div>
+      <div id="gallery" class="gallery"><div class="empty">Le tue slide appariranno qui.</div></div>
+    </section>
+
+    <footer>99 STORIE · I file vengono elaborati nel browser e non vengono caricati su un server.</footer>
+  </main>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
